@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteScope · Pathfinding lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b141c;color:#eef6fa;font:16px system-ui}
+main{max-width:960px;margin:auto;padding:4vh 4vw}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #30414e;padding-bottom:18px}
+strong{font-size:21px;letter-spacing:-1px}
+small,footer{font:12px monospace;letter-spacing:1px;color:#a4bdca}
+b,small,em{color:#62e5be;font-style:normal}
+h1{font-size:clamp(27px,4vw,44px);letter-spacing:-.045em;margin:24px 0 5px}
+p{color:#b8cad6;margin:0 0 20px;line-height:1.5}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+button,select{border:1px solid #364956;background:#132330;color:inherit;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#89acbe}
+button[aria-pressed=true]{border-color:#62e5be;background:#12342f}
+section button{text-align:left;line-height:1.6}
+span{display:block;font-size:13px;color:#b7cbd5}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair;margin:14px 0}
+#play{background:#62e5be;color:#09211b;font-weight:700;margin-left:auto}
+footer{gap:18px;letter-spacing:0}
+i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+@media(max-width:600px){main{padding:18px 3vw}button,select{font-size:14px;padding:8px}span{font-size:12px}footer{gap:8px}}
+</style>
+<main>
+<header><strong><b>⌁</b> RouteScope</strong><small>PATHFINDING LAB / 01</small></header>
+<h1>Is the shortest route the cheapest?</h1>
+<p>Pick a search algorithm. Draw walls or slow terrain on the map to compare routes from S to G.</p>
+<section aria-label="Search algorithms"></section>
+<nav>
+<select aria-label="Drawing tool"><option value="0">Wall</option><option value="5">Slow terrain ×5</option><option value="1">Eraser</option></select>
+<button id="reset">Example</button><button id="clear">Clear</button><button id="play">▶ Replay</button>
+</nav>
+<canvas width="1500" height="650" aria-label="Editable 30 by 13 terrain map"></canvas>
+<footer></footer>
+<p id="note" aria-live="polite" style="margin-top:18px"></p>
+</main>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</html>
