@@ -33,3 +33,17 @@ The weighted searches scan a Set for the minimum priority. This keeps tie orderi
 ## Verify
 
 Run `node --test` with Node.js 18 or newer. The suite checks a weighted detour, unreachable goals, row boundaries, a zero-length path and agreement between A* and Dijkstra on 200 seeded maps.
+
+## Native benchmark lab · C++17 and Python
+
+Choose **Random** to generate terrain or **Export map** to transfer the current grid to the native engine. Run these commands in the project directory.
+
+```sh
+c++ -std=c++17 -O2 routes.cpp -o routes
+./routes < ~/Downloads/terrain.txt
+python3 benchmark.py --size 250 --runs 50 > results.csv
+```
+
+The standalone C++ engine uses a FIFO queue for BFS and a binary heap for A* and Dijkstra. Obsolete entries are skipped on removal. Weighted search takes O((V + E) log V) time on this grid. The browser retains its independent implementation for offline use.
+
+Each text row has the same width. Use S and G once each, # for walls, dots for open ground and digits 1–9 for terrain costs. A result of -1 means unreachable. The Python harness compiles in a temporary directory, checks invalid maps and known solutions, then compares reachability, steps and costs across seeded trials. Timing includes solver allocation but excludes file parsing and process startup.

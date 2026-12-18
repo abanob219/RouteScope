@@ -90,3 +90,21 @@ $('#play').onclick = () => {
   }, 22);
 };
 example();
+
+$('#random').onclick = () => {
+  for (let i = 0; i < grid.length; i++) {
+    const chance = Math.random();
+    grid[i] = chance < 0.2 ? 0 : chance < 0.4 ? 5 : 1;
+  }
+  grid[start] = grid[goal] = 1;
+  refresh();
+};
+
+$('#export').onclick = () => {
+  const cells = grid.map((v, i) => i === start ? 'S' : i === goal ? 'G' :
+    v === 0 ? '#' : v === 1 ? '.' : '5');
+  const file = document.createElement('a');
+  file.download = 'terrain.txt';
+  file.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(cells.join('').match(/.{30}/g).join('\n'));
+  file.click();
+};
